@@ -1,0 +1,27 @@
+prometheus:
+  prometheusSpec:
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 20Gi
+
+grafana:
+  persistence:
+    enabled: true
+    accessModes: ["ReadWriteOnce"]
+    size: 5Gi
+  initChownData:
+    enabled: false
+
+  additionalDataSources:
+      - name: Prometheus-Secondary
+        type: prometheus
+        url: http://192.168.49.2:9091   
+        access: proxy
+        isDefault: false
+
+  dashboardsConfigMaps:
+    default: "grafana-custom-dashboard"
